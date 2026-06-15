@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BrawlBoard - Create</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="BrawlBoard navigation">
+        <a class="brand sidebar-brand purpose-trigger" href="#about" aria-label="About BrawlBoard" data-tooltip="About BrawlBoard">
+          <span class="brand-mark">B</span>
+        </a>
+        <nav class="side-nav" aria-label="Primary">
+          <a class="side-link" href="./index.html" aria-label="Home" data-tooltip="Home"><span class="side-icon home-icon" aria-hidden="true"></span></a>
+          <a class="side-link" href="./boards.html" aria-label="Boards" data-tooltip="Boards"><span class="side-icon boards-icon" aria-hidden="true"></span></a>
+          <a class="side-link active-page" href="./my-cards.html" aria-label="Create" data-tooltip="Create"><span class="side-icon create-icon" aria-hidden="true"></span></a>
+          <a class="side-link" href="./notifications.html" aria-label="Notifications" data-tooltip="Notifications"><span class="side-icon bell-icon" aria-hidden="true"></span><span class="nav-dot">3</span></a>
+          <a class="side-link" href="./settings.html" aria-label="Settings" data-tooltip="Settings"><span class="side-icon settings-icon" aria-hidden="true"></span></a>
+        </nav>
+        <div class="profile-menu sidebar-profile" id="profileMenu">
+          <button class="profile-button" id="profileMenuButton" type="button" aria-haspopup="true" aria-expanded="false">
+            <span class="profile-mini-avatar" aria-hidden="true">L</span>
+            <span class="profile-handle">lucios</span>
+            <span class="profile-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="profile-dropdown" id="profileDropdown" role="menu" hidden>
+            <a href="./my-cards.html" role="menuitem">My Cards</a>
+            <a href="./settings.html" role="menuitem">Settings</a>
+            <button type="button" role="menuitem" id="logoutButton">Log out</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <section class="page-hero" aria-labelledby="myCardsTitle">
+          <p class="eyebrow">Create</p>
+          <h1 id="myCardsTitle">Build your cards.</h1>
+          <p class="lede">Create your default profile card and brawler-specific designs before deciding which ones appear on your public shelf.</p>
+        </section>
+
+        <section class="dashboard-section" aria-label="Card management">
+          <div class="builder-panel">
+            <div class="section-heading compact-heading">
+              <div>
+                <p class="eyebrow">Default Profile</p>
+                <h2>lucios</h2>
+              </div>
+              <button class="clear-button" type="button">Edit Card</button>
+            </div>
+            <article class="showcase-card my-card-preview">
+              <div class="card-art art-colt">
+                <span class="rank-badge">I</span>
+                <span class="pin-bubble">GG</span>
+                <span class="brawler-face">C</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <p class="player-name">lucios</p>
+                  <p class="tagline">Default card - Colt main, gold chaos enjoyer</p>
+                </div>
+                <div class="mini-cosmetics">
+                  <span>01</span>
+                  <span>PIN</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="brawler-shelf card-manager-grid">
+            <article class="brawler-tile">
+              <div class="tiny-art art-colt">C</div>
+              <div>
+                <h3>Colt</h3>
+                <p>Published. Gold rank icon, tomato pin, blue frame.</p>
+              </div>
+            </article>
+            <article class="brawler-tile">
+              <div class="tiny-art art-piper">P</div>
+              <div>
+                <h3>Piper</h3>
+                <p>Draft. Pink card with heart pin and clean title slot.</p>
+              </div>
+            </article>
+            <article class="brawler-tile">
+              <div class="tiny-art art-spike">S</div>
+              <div>
+                <h3>Spike</h3>
+                <p>Private. Testing a quieter icon-first setup.</p>
+              </div>
+            </article>
+            <article class="brawler-tile add-card-tile">
+              <div class="tiny-art">+</div>
+              <div>
+                <h3>New Card</h3>
+                <p>Create a brawler-specific card from your available cosmetics.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./shared.js"></script>
+  </body>
+</html>

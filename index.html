@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BrawlBoard - Home</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="BrawlBoard navigation">
+        <a class="brand sidebar-brand purpose-trigger" href="#about" aria-label="About BrawlBoard" data-tooltip="About BrawlBoard">
+          <span class="brand-mark">B</span>
+        </a>
+        <nav class="side-nav" aria-label="Primary">
+          <a class="side-link active-page" href="./index.html" aria-label="Home" data-tooltip="Home"><span class="side-icon home-icon" aria-hidden="true"></span></a>
+          <a class="side-link" href="./boards.html" aria-label="Boards" data-tooltip="Boards"><span class="side-icon boards-icon" aria-hidden="true"></span></a>
+          <a class="side-link" href="./my-cards.html" aria-label="Create" data-tooltip="Create"><span class="side-icon create-icon" aria-hidden="true"></span></a>
+          <a class="side-link" href="./notifications.html" aria-label="Notifications" data-tooltip="Notifications"><span class="side-icon bell-icon" aria-hidden="true"></span><span class="nav-dot">3</span></a>
+          <a class="side-link" href="./settings.html" aria-label="Settings" data-tooltip="Settings"><span class="side-icon settings-icon" aria-hidden="true"></span></a>
+        </nav>
+        <div class="profile-menu sidebar-profile" id="profileMenu">
+          <button class="profile-button" id="profileMenuButton" type="button" aria-haspopup="true" aria-expanded="false">
+            <span class="profile-mini-avatar" aria-hidden="true">L</span>
+            <span class="profile-handle">lucios</span>
+            <span class="profile-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="profile-dropdown" id="profileDropdown" role="menu" hidden>
+            <a href="./my-cards.html" role="menuitem">My Cards</a>
+            <a href="./settings.html" role="menuitem">Settings</a>
+            <button type="button" role="menuitem" id="logoutButton">Log out</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <section class="home-intro" aria-labelledby="pageTitle">
+          <div>
+            <p class="eyebrow">Home</p>
+            <h1 id="pageTitle">Discover battle card designs.</h1>
+            <p class="lede">A Pinterest-style feed for Brawl Stars cosmetics: save card ideas, group them into boards, and use them as inspiration for your own brawler shelves.</p>
+            <p class="fan-disclaimer">Fan-made prototype. BrawlBoard is not affiliated with, endorsed, sponsored, or approved by Supercell.</p>
+          </div>
+        </section>
+
+        <section class="controls-band feed-controls" aria-label="Discovery controls">
+          <div class="control-group">
+            <label for="brawlerFilter">Brawler</label>
+            <select id="brawlerFilter">
+              <option value="all">All</option>
+              <option value="Colt">Colt</option>
+              <option value="Piper">Piper</option>
+              <option value="Spike">Spike</option>
+              <option value="Edgar">Edgar</option>
+              <option value="Colette">Colette</option>
+              <option value="Bibi">Bibi</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="styleFilter">Style</label>
+            <select id="styleFilter">
+              <option value="all">All</option>
+              <option value="ranked">Ranked flex</option>
+              <option value="cute">Cute</option>
+              <option value="rare">Rare cosmetics</option>
+              <option value="meme">Meme</option>
+            </select>
+          </div>
+          <div class="control-group search-group">
+            <label for="searchInput">Search</label>
+            <input id="searchInput" type="search" placeholder="Player, title, brawler" />
+          </div>
+        </section>
+
+        <section class="content-grid feed-page-section" aria-labelledby="feedTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Community Feed</p>
+              <h2 id="feedTitle">Pinned by players</h2>
+            </div>
+            <p id="resultCount" class="count-label">0 cards</p>
+          </div>
+          <div class="cards-grid masonry-grid" id="cardsGrid"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="cardTemplate">
+      <article class="showcase-card feed-card">
+        <button class="card-action save-action" type="button" aria-label="Save card" title="Save card">
+          <span aria-hidden="true"></span>
+        </button>
+        <button class="card-action like-action" type="button" aria-label="Like card" title="Like card">
+          <span aria-hidden="true"></span>
+        </button>
+        <div class="card-art">
+          <span class="rank-badge"></span>
+          <span class="pin-bubble"></span>
+          <span class="brawler-face"></span>
+        </div>
+        <div class="card-footer">
+          <div>
+            <p class="player-name"></p>
+            <p class="tagline"></p>
+          </div>
+          <div class="mini-cosmetics"></div>
+        </div>
+      </article>
+    </template>
+
+    <script src="./shared.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

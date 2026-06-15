@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BrawlBoard - Notifications</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="BrawlBoard navigation">
+        <a class="brand sidebar-brand purpose-trigger" href="#about" aria-label="About BrawlBoard" data-tooltip="About BrawlBoard">
+          <span class="brand-mark">B</span>
+        </a>
+        <nav class="side-nav" aria-label="Primary">
+          <a class="side-link" href="./index.html" aria-label="Home" data-tooltip="Home"><span class="side-icon home-icon" aria-hidden="true"></span></a>
+          <a class="side-link" href="./boards.html" aria-label="Boards" data-tooltip="Boards"><span class="side-icon boards-icon" aria-hidden="true"></span></a>
+          <a class="side-link" href="./my-cards.html" aria-label="Create" data-tooltip="Create"><span class="side-icon create-icon" aria-hidden="true"></span></a>
+          <a class="side-link active-page" href="./notifications.html" aria-label="Notifications" data-tooltip="Notifications"><span class="side-icon bell-icon" aria-hidden="true"></span><span class="nav-dot">3</span></a>
+          <a class="side-link" href="./settings.html" aria-label="Settings" data-tooltip="Settings"><span class="side-icon settings-icon" aria-hidden="true"></span></a>
+        </nav>
+        <div class="profile-menu sidebar-profile" id="profileMenu">
+          <button class="profile-button" id="profileMenuButton" type="button" aria-haspopup="true" aria-expanded="false">
+            <span class="profile-mini-avatar" aria-hidden="true">L</span>
+            <span class="profile-handle">lucios</span>
+            <span class="profile-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="profile-dropdown" id="profileDropdown" role="menu" hidden>
+            <a href="./my-cards.html" role="menuitem">My Cards</a>
+            <a href="./settings.html" role="menuitem">Settings</a>
+            <button type="button" role="menuitem" id="logoutButton">Log out</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <section class="page-hero" aria-labelledby="notificationsTitle">
+          <p class="eyebrow">Notifications</p>
+          <h1 id="notificationsTitle">Recent activity.</h1>
+          <p class="lede">Keep track of saves, likes, board follows, and remix credit requests around your card designs.</p>
+        </section>
+
+        <section class="notification-list" aria-label="Notifications list">
+          <article class="notification-item unread">
+            <span class="notification-avatar art-piper">M</span>
+            <div>
+              <h2>mei saved your Colt card</h2>
+              <p>Added to Cute Pins, 4 minutes ago.</p>
+            </div>
+          </article>
+          <article class="notification-item unread">
+            <span class="notification-avatar art-spike">R</span>
+            <div>
+              <h2>root followed your Ranked Flex board</h2>
+              <p>Your board now has 8 followers.</p>
+            </div>
+          </article>
+          <article class="notification-item unread">
+            <span class="notification-avatar art-colette">Q</span>
+            <div>
+              <h2>quill remixed your profile layout</h2>
+              <p>Credit request is waiting in Settings.</p>
+            </div>
+          </article>
+          <article class="notification-item">
+            <span class="notification-avatar art-bibi">A</span>
+            <div>
+              <h2>arc liked your Bibi draft</h2>
+              <p>Yesterday.</p>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="./shared.js"></script>
+  </body>
+</html>
