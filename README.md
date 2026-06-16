@@ -24,6 +24,23 @@ The UI is inspired by the current Valorant card system (Focused on finding playe
 ## Data Reality
 The current Brawl Stars API does not have the players' battlecard information and cosmetics they unlocked, and therefore, this website would not be able to automatically reflect a player's progression (no flexing of account). There is no need of the current API to do so, but would be good to consider a seperate API for cosmetic based data
 
+## API Setup
+The browser should not contain a Brawl Stars API key. To test the official brawler endpoint safely, run the local proxy server with your key:
+
+```powershell
+$env:BRAWL_STARS_API_KEY="YOUR_API_KEY"
+node server.js
+```
+
+Or create a local `.env` file from `.env.example`:
+
+```text
+BRAWL_STARS_API_KEY=YOUR_API_KEY
+PORT=8765
+```
+
+Then run `node server.js` and open `http://127.0.0.1:8765`. The site will request `/api/brawlers`, and the server will call `https://api.brawlstars.com/v1/brawlers` with the bearer token. If the key/server is missing, BrawlBoard falls back to public Brawlify brawler data for the prototype visuals.
+
 ## Useful Next Steps
 1. Replace mock cards with a manual card builder.
 2. Add account/profile creation with shareable public URLs. (Auth?)

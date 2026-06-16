@@ -4,6 +4,14 @@ const profileDropdown = document.querySelector("#profileDropdown");
 const logoutButton = document.querySelector("#logoutButton");
 const purposeTriggers = document.querySelectorAll(".purpose-trigger");
 
+if (window.lucide) {
+  window.lucide.createIcons({
+    attrs: {
+      "stroke-width": 3,
+    },
+  });
+}
+
 document.body.insertAdjacentHTML(
   "beforeend",
   `
@@ -14,7 +22,7 @@ document.body.insertAdjacentHTML(
         <p class="eyebrow">About BrawlBoard</p>
         <h2 id="purposeTitle">A fan-made cosmetic showcase.</h2>
         <p>
-          BrawlBoard is a fan-made prototype for showcasing Brawl Stars Battle Cards. The goal is to let players display more than a default profile picture by giving every brawler card, icon, pin, title, and rank badge a place to be seen.
+          BrawlBoard is a personal project born from my love for Brawl Stars and a desire to create a platform for players to showcase their cosmetic collections. The idea is to provide a space where players can share their unique battlecard styles with the community, fostering connection and inspiration among fans of the game.
         </p>
         <p class="modal-disclaimer">
           Not affiliated with, endorsed, sponsored, or approved by Supercell.

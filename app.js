@@ -1,20 +1,20 @@
-const cards = [
-  { id: "lucios-colt", player: "lucios", brawler: "Colt", style: "ranked", title: "Gold chaos enjoyer", rank: "I", pin: "GG", cosmetic: ["01", "PIN"], likes: 248, colorClass: "art-colt" },
-  { id: "mei-piper", player: "mei", brawler: "Piper", style: "cute", title: "Heart pin collector", rank: "III", pin: "HI", cosmetic: ["03", "WINK"], likes: 191, colorClass: "art-piper" },
-  { id: "root-spike", player: "root", brawler: "Spike", style: "meme", title: "Silent threat layout", rank: "II", pin: "...", cosmetic: ["02", "CACT"], likes: 312, colorClass: "art-spike" },
-  { id: "zero-edgar", player: "zero", brawler: "Edgar", style: "rare", title: "Dark profile flex", rank: "V", pin: "NO", cosmetic: ["05", "RARE"], likes: 154, colorClass: "art-edgar" },
-  { id: "quill-colette", player: "quill", brawler: "Colette", style: "cute", title: "Scrapbook shelf", rank: "IV", pin: "OK", cosmetic: ["04", "LOVE"], likes: 221, colorClass: "art-colette" },
-  { id: "arc-bibi", player: "arc", brawler: "Bibi", style: "rare", title: "Bubblegum bruiser", rank: "II", pin: "BOP", cosmetic: ["02", "BAT"], likes: 179, colorClass: "art-bibi" },
-  { id: "niko-colt", player: "niko", brawler: "Colt", style: "meme", title: "Twin pistols, tiny pin", rank: "I", pin: "LOL", cosmetic: ["01", "MEME"], likes: 265, colorClass: "art-colt" },
-  { id: "sol-piper", player: "sol", brawler: "Piper", style: "ranked", title: "Clean ranked frame", rank: "VI", pin: "EZ", cosmetic: ["06", "AIM"], likes: 334, colorClass: "art-piper" },
-  { id: "rhea-colette", player: "rhea", brawler: "Colette", style: "rare", title: "Collector badge wall", rank: "V", pin: "WOW", cosmetic: ["05", "BOOK"], likes: 288, colorClass: "art-colette" },
-  { id: "jax-edgar", player: "jax", brawler: "Edgar", style: "meme", title: "Edgy but organized", rank: "III", pin: "BRB", cosmetic: ["03", "SCF"], likes: 176, colorClass: "art-edgar" },
+const samplePlayers = ["lucios", "mei", "root", "zero", "quill", "arc", "niko", "sol", "rhea", "jax", "mika", "nova"];
+const sampleStyles = ["ranked", "cute", "rare", "meme"];
+const samplePins = ["GG", "HI", "WOW", "OK", "EZ", "LOL", "PIN", "BOP"];
+const sampleTitles = [
+  "Battle Card flex",
+  "Ranked frame idea",
+  "Pin-first layout",
+  "Clean cosmetic shelf",
+  "Rare icon setup",
+  "Profile card draft",
 ];
 
 const state = {
   brawler: "all",
   style: "all",
   search: "",
+  cards: [],
   saved: new Set(JSON.parse(localStorage.getItem("brawlboardSaved") || "[]")),
   liked: new Set(JSON.parse(localStorage.getItem("brawlboardLiked") || "[]")),
 };
@@ -31,9 +31,38 @@ function persist() {
   localStorage.setItem("brawlboardLiked", JSON.stringify([...state.liked]));
 }
 
+function makeCardsFromBrawlers(brawlers) {
+  return brawlers.map((brawler, index) => {
+    const firstGadget = brawler.gadgets[0]?.name || "Gadget";
+    const firstStarPower = brawler.starPowers[0]?.name || "Star Power";
+    return {
+      id: `brawler-${brawler.id}`,
+      player: samplePlayers[index % samplePlayers.length],
+      brawler: brawler.name,
+      style: sampleStyles[index % sampleStyles.length],
+      title: sampleTitles[index % sampleTitles.length],
+      rank: String((index % 5) + 1),
+      pin: samplePins[index % samplePins.length],
+      cosmetic: [brawler.rarity, firstGadget, firstStarPower],
+      likes: 120 + ((index * 37) % 280),
+      imageUrl: brawler.imageUrl,
+      rarityColor: brawler.rarityColor,
+      className: brawler.className,
+    };
+  });
+}
+
+function buildBrawlerFilter(brawlers) {
+  const options = [
+    new Option("All", "all"),
+    ...brawlers.map((brawler) => new Option(brawler.name, brawler.name)),
+  ];
+  brawlerFilter.replaceChildren(...options);
+}
+
 function filteredCards() {
-  return cards.filter((card) => {
-    const haystack = `${card.player} ${card.brawler} ${card.title}`.toLowerCase();
+  return state.cards.filter((card) => {
+    const haystack = `${card.player} ${card.brawler} ${card.title} ${card.className}`.toLowerCase();
     const matchesBrawler = state.brawler === "all" || card.brawler === state.brawler;
     const matchesStyle = state.style === "all" || card.style === state.style;
     const matchesSearch = haystack.includes(state.search.toLowerCase().trim());
@@ -46,14 +75,27 @@ function createCard(card) {
   const art = node.querySelector(".card-art");
   const save = node.querySelector(".save-action");
   const like = node.querySelector(".like-action");
-  art.classList.add(card.colorClass);
+  const face = node.querySelector(".brawler-face");
+
+  art.style.setProperty("--rarity-color", card.rarityColor);
   node.querySelector(".rank-badge").textContent = card.rank;
   node.querySelector(".pin-bubble").textContent = card.pin;
-  node.querySelector(".brawler-face").textContent = card.brawler[0];
+
+  if (card.imageUrl) {
+    const image = document.createElement("img");
+    image.src = card.imageUrl;
+    image.alt = card.brawler;
+    image.loading = "lazy";
+    face.replaceChildren(image);
+    face.classList.add("has-brawler-image");
+  } else {
+    face.textContent = card.brawler[0];
+  }
+
   node.querySelector(".player-name").textContent = `${card.player}#${card.likes}`;
   node.querySelector(".tagline").textContent = `${card.brawler} - ${card.title}`;
   node.querySelector(".mini-cosmetics").replaceChildren(
-    ...card.cosmetic.map((item) => {
+    ...card.cosmetic.slice(0, 3).map((item) => {
       const span = document.createElement("span");
       span.textContent = item;
       return span;
@@ -104,4 +146,12 @@ searchInput.addEventListener("input", (event) => {
   renderCards();
 });
 
-renderCards();
+async function init() {
+  resultCount.textContent = "Loading brawlers";
+  const brawlers = await window.BrawlBoardData.getBrawlers();
+  state.cards = makeCardsFromBrawlers(brawlers);
+  buildBrawlerFilter(brawlers);
+  renderCards();
+}
+
+init();

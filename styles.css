@@ -188,100 +188,22 @@ body::before {
 
 .side-icon {
   position: relative;
-  display: grid;
-  place-items: center;
+  box-sizing: border-box;
+  display: block;
   width: 32px;
   height: 32px;
   border: 3px solid #07112b;
   border-radius: 6px;
+  padding: 5px;
   background: linear-gradient(180deg, #ffe867 0%, var(--yellow) 58%, var(--yellow-dark) 100%);
   color: #151515;
-  font-size: 0.9rem;
-  font-weight: 1000;
+  stroke: #151515;
+  stroke-width: 3;
 }
 
-.home-icon::before {
-  content: "";
-  width: 15px;
-  height: 13px;
-  border: 3px solid #151515;
-  border-top: 0;
-  transform: translateY(3px);
-}
-
-.home-icon::after {
-  content: "";
-  position: absolute;
-  top: 7px;
-  width: 17px;
-  height: 17px;
-  border-left: 3px solid #151515;
-  border-top: 3px solid #151515;
-  transform: rotate(45deg);
-}
-
-.boards-icon::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  background: #151515;
-  box-shadow: 11px 0 0 #151515, 0 11px 0 #151515, 11px 11px 0 #151515;
-}
-
-.create-icon::before,
-.create-icon::after {
-  content: "";
-  position: absolute;
-  width: 18px;
-  height: 4px;
-  border-radius: 999px;
-  background: #151515;
-}
-
-.create-icon::after {
-  transform: rotate(90deg);
-}
-
-.bell-icon {
-  position: relative;
-  background: var(--pink);
-}
-
-.bell-icon::before {
-  content: "";
-  width: 14px;
-  height: 14px;
-  border: 3px solid #151515;
-  border-bottom: 0;
-  border-radius: 11px 11px 4px 4px;
-}
-
-.bell-icon::after {
-  content: "";
-  position: absolute;
-  bottom: 5px;
-  width: 9px;
-  height: 3px;
-  border-radius: 999px;
-  background: #151515;
-}
-
-.settings-icon::before {
-  content: "";
-  width: 17px;
-  height: 17px;
-  border: 4px dotted #151515;
-  border-radius: 50%;
-}
-
-.settings-icon::after {
-  content: "";
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #151515;
+.side-link:hover .side-icon,
+.side-link.active-page .side-icon {
+  background: linear-gradient(180deg, #ffffff 0%, #d8e7ff 100%);
 }
 
 .nav-dot {
@@ -733,11 +655,12 @@ h2 {
 .card-art {
   position: relative;
   display: grid;
-  place-items: center;
+  place-items: end center;
   height: 330px;
   overflow: hidden;
   background:
     linear-gradient(120deg, rgba(255, 255, 255, 0.13), transparent 35%),
+    radial-gradient(circle at 50% 22%, color-mix(in srgb, var(--rarity-color, #ffe15a) 68%, transparent), transparent 27%),
     linear-gradient(145deg, #224fdc, #4eb7ff);
 }
 
@@ -786,6 +709,31 @@ h2 {
 
 .brawler-face::after {
   right: 39px;
+}
+
+.brawler-face.has-brawler-image {
+  align-self: end;
+  width: min(92%, 260px);
+  height: min(92%, 286px);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: translateY(8px);
+}
+
+.brawler-face.has-brawler-image::before,
+.brawler-face.has-brawler-image::after {
+  content: none;
+}
+
+.brawler-face img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 0 rgba(0, 0, 0, 0.22));
 }
 
 .rank-badge,
@@ -1218,6 +1166,18 @@ input {
   grid-template-columns: 74px 1fr;
   gap: 12px;
   align-items: center;
+  width: 100%;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 140ms ease, background 140ms ease;
+}
+
+.brawler-tile:hover,
+.brawler-tile.selected {
+  background: #1366de;
+  transform: translateY(-3px);
 }
 
 .tiny-art {
@@ -1226,10 +1186,20 @@ input {
   width: 74px;
   height: 94px;
   border: 4px solid #07112b;
-  background: var(--blue);
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.38), transparent 26%),
+    linear-gradient(180deg, var(--rarity-color, var(--blue)), #0b4bb4);
   color: #fff;
   font-weight: 1000;
   font-size: 2rem;
+  overflow: hidden;
+}
+
+.tiny-art img {
+  width: 122%;
+  height: 122%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 0 rgba(0, 0, 0, 0.24));
 }
 
 .brawler-tile h3,
@@ -1332,6 +1302,16 @@ input {
   padding: 20px;
   background: #0b4bb4;
   box-shadow: var(--game-shadow);
+}
+
+.builder-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.builder-select {
+  margin: 0 0 18px;
 }
 
 .compact-heading {

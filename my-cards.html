@@ -13,11 +13,11 @@
           <span class="brand-mark">B</span>
         </a>
         <nav class="side-nav" aria-label="Primary">
-          <a class="side-link" href="./index.html" aria-label="Home" data-tooltip="Home"><span class="side-icon home-icon" aria-hidden="true"></span></a>
-          <a class="side-link" href="./boards.html" aria-label="Boards" data-tooltip="Boards"><span class="side-icon boards-icon" aria-hidden="true"></span></a>
-          <a class="side-link active-page" href="./my-cards.html" aria-label="Create" data-tooltip="Create"><span class="side-icon create-icon" aria-hidden="true"></span></a>
-          <a class="side-link" href="./notifications.html" aria-label="Notifications" data-tooltip="Notifications"><span class="side-icon bell-icon" aria-hidden="true"></span><span class="nav-dot">3</span></a>
-          <a class="side-link" href="./settings.html" aria-label="Settings" data-tooltip="Settings"><span class="side-icon settings-icon" aria-hidden="true"></span></a>
+          <a class="side-link" href="./index.html" aria-label="Home" data-tooltip="Home"><i class="side-icon" data-lucide="house" aria-hidden="true"></i></a>
+          <a class="side-link" href="./boards.html" aria-label="Boards" data-tooltip="Boards"><i class="side-icon" data-lucide="layout-grid" aria-hidden="true"></i></a>
+          <a class="side-link active-page" href="./my-cards.html" aria-label="Create" data-tooltip="Create"><i class="side-icon" data-lucide="plus" aria-hidden="true"></i></a>
+          <a class="side-link" href="./notifications.html" aria-label="Notifications" data-tooltip="Notifications"><i class="side-icon" data-lucide="bell" aria-hidden="true"></i><span class="nav-dot">3</span></a>
+          <a class="side-link" href="./settings.html" aria-label="Settings" data-tooltip="Settings"><i class="side-icon" data-lucide="settings" aria-hidden="true"></i></a>
         </nav>
         <div class="profile-menu sidebar-profile" id="profileMenu">
           <button class="profile-button" id="profileMenuButton" type="button" aria-haspopup="true" aria-expanded="false">
@@ -36,65 +36,53 @@
       <main class="main-area">
         <section class="page-hero" aria-labelledby="myCardsTitle">
           <p class="eyebrow">Create</p>
-          <h1 id="myCardsTitle">Build your cards.</h1>
-          <p class="lede">Create your default profile card and brawler-specific designs before deciding which ones appear on your public shelf.</p>
+          <h1 id="myCardsTitle">Customize Battle Cards.</h1>
+          <p class="lede">Pick a default profile card or any brawler-specific card, then mock up the rank icon, pin, title, and cosmetic slots you want to show off.</p>
         </section>
 
         <section class="dashboard-section" aria-label="Card management">
           <div class="builder-panel">
             <div class="section-heading compact-heading">
               <div>
-                <p class="eyebrow">Default Profile</p>
-                <h2>lucios</h2>
+                <p class="eyebrow">Battle Card Builder</p>
+                <h2 id="previewName">lucios</h2>
               </div>
-              <button class="clear-button" type="button">Edit Card</button>
+              <div class="builder-tabs" aria-label="Card type">
+                <button class="segment active" type="button" data-card-type="brawler">Brawler</button>
+                <button class="segment" type="button" data-card-type="default">Default</button>
+              </div>
+            </div>
+            <div class="control-group builder-select">
+              <label for="builderBrawler">Brawler</label>
+              <select id="builderBrawler">
+                <option>Loading brawlers</option>
+              </select>
             </div>
             <article class="showcase-card my-card-preview">
-              <div class="card-art art-colt">
-                <span class="rank-badge">I</span>
-                <span class="pin-bubble">GG</span>
-                <span class="brawler-face">C</span>
+              <div class="card-art" id="previewArt">
+                <span class="rank-badge" id="previewRank">1</span>
+                <span class="pin-bubble" id="previewPin">PIN</span>
+                <span class="brawler-face" id="previewFace">B</span>
               </div>
               <div class="card-footer">
                 <div>
                   <p class="player-name">lucios</p>
-                  <p class="tagline">Default card - Colt main, gold chaos enjoyer</p>
+                  <p class="tagline" id="previewTagline">Choose a brawler to start customizing.</p>
                 </div>
-                <div class="mini-cosmetics">
-                  <span>01</span>
-                  <span>PIN</span>
+                <div class="mini-cosmetics" id="previewCosmetics">
+                  <span>Rarity</span>
+                  <span>Gadget</span>
                 </div>
               </div>
             </article>
           </div>
 
-          <div class="brawler-shelf card-manager-grid">
+          <div class="brawler-shelf card-manager-grid" id="brawlerShelf">
             <article class="brawler-tile">
-              <div class="tiny-art art-colt">C</div>
+              <div class="tiny-art">...</div>
               <div>
-                <h3>Colt</h3>
-                <p>Published. Gold rank icon, tomato pin, blue frame.</p>
-              </div>
-            </article>
-            <article class="brawler-tile">
-              <div class="tiny-art art-piper">P</div>
-              <div>
-                <h3>Piper</h3>
-                <p>Draft. Pink card with heart pin and clean title slot.</p>
-              </div>
-            </article>
-            <article class="brawler-tile">
-              <div class="tiny-art art-spike">S</div>
-              <div>
-                <h3>Spike</h3>
-                <p>Private. Testing a quieter icon-first setup.</p>
-              </div>
-            </article>
-            <article class="brawler-tile add-card-tile">
-              <div class="tiny-art">+</div>
-              <div>
-                <h3>New Card</h3>
-                <p>Create a brawler-specific card from your available cosmetics.</p>
+                <h3>Loading</h3>
+                <p>Fetching the brawler roster from the public brawler data endpoint.</p>
               </div>
             </article>
           </div>
@@ -102,6 +90,9 @@
       </main>
     </div>
 
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script src="./shared.js"></script>
+    <script src="./brawl-data.js"></script>
+    <script src="./my-cards.js"></script>
   </body>
 </html>

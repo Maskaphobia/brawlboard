@@ -13,11 +13,16 @@
           <span class="brand-mark">B</span>
         </a>
         <nav class="side-nav" aria-label="Primary">
-          <a class="side-link active-page" href="./index.html" aria-label="Home" data-tooltip="Home"><span class="side-icon home-icon" aria-hidden="true"></span></a>
-          <a class="side-link" href="./boards.html" aria-label="Boards" data-tooltip="Boards"><span class="side-icon boards-icon" aria-hidden="true"></span></a>
-          <a class="side-link" href="./my-cards.html" aria-label="Create" data-tooltip="Create"><span class="side-icon create-icon" aria-hidden="true"></span></a>
-          <a class="side-link" href="./notifications.html" aria-label="Notifications" data-tooltip="Notifications"><span class="side-icon bell-icon" aria-hidden="true"></span><span class="nav-dot">3</span></a>
-          <a class="side-link" href="./settings.html" aria-label="Settings" data-tooltip="Settings"><span class="side-icon settings-icon" aria-hidden="true"></span></a>
+          <a class="side-link active-page" href="./index.html" aria-label="Home" data-tooltip="Home"><i class="side-icon" data-lucide="house" aria-hidden="true"></i>
+          </a>
+          <a class="side-link" href="./boards.html" aria-label="Boards" data-tooltip="Boards"><i class="side-icon" data-lucide="layout-grid" aria-hidden="true"></i>
+          </a>
+          <a class="side-link" href="./my-cards.html" aria-label="Create" data-tooltip="Create"><i class="side-icon" data-lucide="plus" aria-hidden="true"></i>
+          </a>
+          <a class="side-link" href="./notifications.html" aria-label="Notifications" data-tooltip="Notifications"><i class="side-icon" data-lucide="bell" aria-hidden="true"></i><span class="nav-dot">3</span>
+          </a>
+          <a class="side-link" href="./settings.html" aria-label="Settings" data-tooltip="Settings"><i class="side-icon" data-lucide="settings" aria-hidden="true"></i>
+          </a>
         </nav>
         <div class="profile-menu sidebar-profile" id="profileMenu">
           <button class="profile-button" id="profileMenuButton" type="button" aria-haspopup="true" aria-expanded="false">
@@ -38,7 +43,6 @@
           <div>
             <p class="eyebrow">Home</p>
             <h1 id="pageTitle">Discover battle card designs.</h1>
-            <p class="lede">A Pinterest-style feed for Brawl Stars cosmetics: save card ideas, group them into boards, and use them as inspiration for your own brawler shelves.</p>
             <p class="fan-disclaimer">Fan-made prototype. BrawlBoard is not affiliated with, endorsed, sponsored, or approved by Supercell.</p>
           </div>
         </section>
@@ -48,12 +52,6 @@
             <label for="brawlerFilter">Brawler</label>
             <select id="brawlerFilter">
               <option value="all">All</option>
-              <option value="Colt">Colt</option>
-              <option value="Piper">Piper</option>
-              <option value="Spike">Spike</option>
-              <option value="Edgar">Edgar</option>
-              <option value="Colette">Colette</option>
-              <option value="Bibi">Bibi</option>
             </select>
           </div>
           <div class="control-group">
@@ -108,7 +106,9 @@
       </article>
     </template>
 
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script src="./shared.js"></script>
+    <script src="./brawl-data.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>
